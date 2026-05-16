@@ -1,0 +1,7 @@
+interface:
+  display_name: "Visual Explainer"
+  short_description: "Creates compact visual explanations and study notes."
+  brand_color: "#2563EB"
+  default_prompt: "Use $visual-explainer to explain this visually with the smallest useful diagram/table and paper notes."
+policy:
+  allow_implicit_invocation: true

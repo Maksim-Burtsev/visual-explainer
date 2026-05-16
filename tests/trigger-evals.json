@@ -1,0 +1,102 @@
+[
+  {
+    "query": "Explain how the advisory lock avoids the race when three requests hit the same account at once.",
+    "should_trigger": true,
+    "why": "Non-trivial mechanism with parallel actors, waiting, invariant."
+  },
+  {
+    "query": "Почему ты выбрал Postgres lock, а не Redis или in-memory? Покажи плюсы и минусы.",
+    "should_trigger": true,
+    "why": "Trade-off explanation with multiple options."
+  },
+  {
+    "query": "Объясни, как скоринговая модель должна превращать матчевые данные в confidence score.",
+    "should_trigger": true,
+    "why": "Data/model/scoring pipeline."
+  },
+  {
+    "query": "Explain Bayes theorem visually so I can copy it into paper notes.",
+    "should_trigger": true,
+    "why": "Explicit visual/study-note request."
+  },
+  {
+    "query": "Объясни на примере Dota, как draft advantage превращается в map control.",
+    "should_trigger": true,
+    "why": "Non-technical but structural causal/feedback explanation."
+  },
+  {
+    "query": "Make an interactive HTML explanation of this onboarding funnel that I can open in a browser.",
+    "should_trigger": true,
+    "why": "Explicit interactive HTML artifact."
+  },
+  {
+    "query": "Can you teach me golden ratio with a simple diagram and notes?",
+    "should_trigger": true,
+    "why": "Concept learning plus explicit diagram/notes."
+  },
+  {
+    "query": "Explain why the queue worker retries can create duplicate side effects.",
+    "should_trigger": true,
+    "why": "Failure path and invariant explanation."
+  },
+  {
+    "query": "Why did you name this variable normalizedEmail?",
+    "should_trigger": false,
+    "why": "Simple naming rationale."
+  },
+  {
+    "query": "Format this function according to the project style.",
+    "should_trigger": false,
+    "why": "Formatting task, not conceptual explanation."
+  },
+  {
+    "query": "Production is broken, very quickly: rollback or hotfix?",
+    "should_trigger": false,
+    "why": "Urgent decision; skill should not slow response."
+  },
+  {
+    "query": "Only text, no diagrams: what does npm ci do?",
+    "should_trigger": false,
+    "why": "User explicitly requests no diagrams; simple answer."
+  },
+  {
+    "query": "What command lists local git branches?",
+    "should_trigger": false,
+    "why": "Simple factual lookup/command."
+  },
+  {
+    "query": "Explain line 12 in one sentence.",
+    "should_trigger": false,
+    "why": "User explicitly constrains to one sentence."
+  },
+  {
+    "query": "Why is this button label 'Save' and not 'Submit'?",
+    "should_trigger": false,
+    "why": "Likely short local copy choice unless user asks for broader UX comparison."
+  },
+  {
+    "query": "Compare two onboarding designs and show where users drop off.",
+    "should_trigger": true,
+    "why": "Comparison plus funnel/process structure."
+  },
+  {
+    "query": "Explain this nutrition supplement stack visually; I want to understand timing and interactions.",
+    "should_trigger": true,
+    "why": "Visual explanation may help, but host safety/medical caution still applies."
+  },
+  {
+    "query": "just tell me the answer: is the syntax valid?",
+    "should_trigger": false,
+    "why": "Quick local syntax answer."
+  },
+  {
+    "query": "Explain how our feature flags propagate from config to runtime behavior across services.",
+    "should_trigger": true,
+    "why": "Multi-component data/control flow."
+  },
+  {
+    "query": "Give me a short definition of idempotency.",
+    "should_trigger": false,
+    "why": "Short definition requested; no visual needed unless user asks to learn deeply."
+  }
+]
