@@ -1,7 +1,5 @@
 # Visual Teacher
 
-English | [Русский](README.ru.md)
-
 Visual Teacher is a visual-first Agent Skill for Codex and Claude Code. It turns non-trivial explanations into the smallest useful Mermaid diagram, table, timeline, or formula map—then compresses the result into paper-ready notes.
 
 Unlike HTML-first visualizers, it teaches inside the conversation and creates a browser artifact only when you explicitly ask for one.
