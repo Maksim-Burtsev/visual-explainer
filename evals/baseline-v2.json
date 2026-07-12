@@ -2,7 +2,15 @@
   "schema_version": 1,
   "skill": "visual-teacher",
   "release": "2.0.0",
-  "generated_at": null,
+  "status": "waived",
+  "generated_at": "2026-07-12T18:10:55Z",
+  "waiver": {
+    "scope": "v2.0.0 release only",
+    "reason": "No authenticated Claude Code environment with an eligible subscription or API key was available for this release.",
+    "authorized_by": "maintainer",
+    "authorized_at": "2026-07-12T18:10:55Z",
+    "consequence": "No Claude Code trigger or output metrics are claimed for this release."
+  },
   "commands": [
     "scripts/run-trigger-evals.sh --set train --runs 1 --output-dir .eval-results/baseline-v2/train",
     "scripts/run-trigger-evals.sh --set validation --runs 3 --output-dir .eval-results/baseline-v2/validation"
@@ -24,7 +32,8 @@
       "negative_trigger_rate_max": "1/3",
       "urgent_false_trigger_rate_max": "1/3",
       "text_only_false_trigger_rate_max": "1/3",
-      "passed": null
+      "passed": false,
+      "waived": true
     }
   },
   "output": {

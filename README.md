@@ -105,4 +105,4 @@ scripts/run-trigger-evals.sh --set validation --runs 3 \
   --output-dir .eval-results/baseline-v2/validation
 ```
 
-Raw model results go to gitignored `.eval-results/`; `evals/baseline-v2.json` stores only aggregate metrics, gate results, and environment metadata.
+Raw model results go to gitignored `.eval-results/`; `evals/baseline-v2.json` stores only aggregate metrics and environment metadata, or an explicit release waiver. The v2.0.0 record is waived and claims no Claude Code metrics.

@@ -91,4 +91,4 @@ scripts/run-trigger-evals.sh --set validation --runs 3 \
   --output-dir .eval-results/baseline-v2/validation
 ```
 
-Raw outputs складываются в gitignored `.eval-results/`; `evals/baseline-v2.json` хранит только агрегаты, результат release gate и метаданные окружения.
+Raw outputs складываются в gitignored `.eval-results/`; `evals/baseline-v2.json` хранит только агрегаты и метаданные окружения либо явный release waiver. Для v2.0.0 зафиксирован waiver без каких-либо заявлений о Claude Code metrics.
