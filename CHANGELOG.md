@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0
+
+- **Breaking:** renamed the skill ID from `visual-explainer` to `visual-teacher`; explicit invocations now use `$visual-teacher`.
+- Split Level 1 and Level 2 output contracts and removed forced numbered walkthroughs from non-sequential explanations.
+- Added language-aware labels and `flow`/`grid` layouts to the self-contained HTML template; empty optional sections now stay hidden.
+- Replaced the trigger corpus with 20 factor-isolated train/validation cases and added a reproducible maintainer eval harness plus compact baseline metadata.
+- Added p-value and OAuth PKCE output evals with skill-on/skill-off comparisons.
+- Reworked English and Russian discovery/install docs and added a social preview.
+
 ## 1.1.0
 
 - Reworked the trigger description to be domain-agnostic.

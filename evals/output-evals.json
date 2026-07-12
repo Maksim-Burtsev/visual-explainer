@@ -1,0 +1,28 @@
+[
+  {
+    "id": "p-value",
+    "modes": ["without_skill", "with_skill"],
+    "query": "Explain why a p-value is not the probability that the null hypothesis is true. Make it easy to remember.",
+    "factual_assertions": [
+      "Defines p-value as a probability of data at least as extreme under the null hypothesis.",
+      "Does not claim that the p-value is P(H0 | data)."
+    ],
+    "visual_assertions": [
+      "Uses one compact probability or tail-area visual when the skill is enabled.",
+      "Ends with two to four note-ready takeaways when the skill is enabled."
+    ]
+  },
+  {
+    "id": "oauth-pkce",
+    "modes": ["without_skill", "with_skill"],
+    "query": "Explain how OAuth PKCE makes an intercepted authorization code useless to an attacker.",
+    "factual_assertions": [
+      "Separates code_verifier from code_challenge.",
+      "Explains that the token endpoint verifies the submitted verifier against the original challenge."
+    ],
+    "visual_assertions": [
+      "Shows browser authorization and token redemption as distinct paths when the skill is enabled.",
+      "Uses one compact visual and no unnecessary HTML artifact."
+    ]
+  }
+]
