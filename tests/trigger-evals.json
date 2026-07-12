@@ -1,102 +1,144 @@
 [
   {
-    "query": "Explain how the advisory lock avoids the race when three requests hit the same account at once.",
+    "id": "train-scoring-full",
+    "set": "train",
+    "query": "Explain how a scoring model turns raw match data into a calibrated confidence score, including the decision threshold.",
     "should_trigger": true,
-    "why": "Non-trivial mechanism with parallel actors, waiting, invariant."
+    "why": "Full non-trivial scoring pipeline with transformations and a decision rule."
   },
   {
-    "query": "Почему ты выбрал Postgres lock, а не Redis или in-memory? Покажи плюсы и минусы.",
-    "should_trigger": true,
-    "why": "Trade-off explanation with multiple options."
-  },
-  {
-    "query": "Объясни, как скоринговая модель должна превращать матчевые данные в confidence score.",
-    "should_trigger": true,
-    "why": "Data/model/scoring pipeline."
-  },
-  {
-    "query": "Explain Bayes theorem visually so I can copy it into paper notes.",
-    "should_trigger": true,
-    "why": "Explicit visual/study-note request."
-  },
-  {
-    "query": "Объясни на примере Dota, как draft advantage превращается в map control.",
-    "should_trigger": true,
-    "why": "Non-technical but structural causal/feedback explanation."
-  },
-  {
-    "query": "Make an interactive HTML explanation of this onboarding funnel that I can open in a browser.",
-    "should_trigger": true,
-    "why": "Explicit interactive HTML artifact."
-  },
-  {
-    "query": "Can you teach me golden ratio with a simple diagram and notes?",
-    "should_trigger": true,
-    "why": "Concept learning plus explicit diagram/notes."
-  },
-  {
-    "query": "Explain why the queue worker retries can create duplicate side effects.",
-    "should_trigger": true,
-    "why": "Failure path and invariant explanation."
-  },
-  {
-    "query": "Why did you name this variable normalizedEmail?",
+    "id": "train-scoring-brief",
+    "set": "train",
+    "query": "In one sentence, briefly define what a calibrated confidence score means.",
     "should_trigger": false,
-    "why": "Simple naming rationale."
+    "why": "The same area is explicitly constrained to a brief definition."
   },
   {
-    "query": "Format this function according to the project style.",
-    "should_trigger": false,
-    "why": "Formatting task, not conceptual explanation."
+    "id": "train-bayes-visual",
+    "set": "train",
+    "query": "Explain Bayes' theorem visually so I can copy the mental model into paper notes.",
+    "should_trigger": true,
+    "why": "Explicit visual learning and note-taking request."
   },
   {
-    "query": "Production is broken, very quickly: rollback or hotfix?",
-    "should_trigger": false,
-    "why": "Urgent decision; skill should not slow response."
-  },
-  {
-    "query": "Only text, no diagrams: what does npm ci do?",
-    "should_trigger": false,
-    "why": "User explicitly requests no diagrams; simple answer."
-  },
-  {
+    "id": "train-git-lookup",
+    "set": "train",
     "query": "What command lists local git branches?",
     "should_trigger": false,
-    "why": "Simple factual lookup/command."
+    "why": "Simple factual command lookup."
   },
   {
-    "query": "Explain line 12 in one sentence.",
-    "should_trigger": false,
-    "why": "User explicitly constrains to one sentence."
-  },
-  {
-    "query": "Why is this button label 'Save' and not 'Submit'?",
-    "should_trigger": false,
-    "why": "Likely short local copy choice unless user asks for broader UX comparison."
-  },
-  {
-    "query": "Compare two onboarding designs and show where users drop off.",
-    "should_trigger": true,
-    "why": "Comparison plus funnel/process structure."
-  },
-  {
-    "query": "Explain this nutrition supplement stack visually; I want to understand timing and interactions.",
-    "should_trigger": true,
-    "why": "Visual explanation may help, but host safety/medical caution still applies."
-  },
-  {
-    "query": "just tell me the answer: is the syntax valid?",
-    "should_trigger": false,
-    "why": "Quick local syntax answer."
-  },
-  {
+    "id": "train-feature-flags",
+    "set": "train",
     "query": "Explain how our feature flags propagate from config to runtime behavior across services.",
     "should_trigger": true,
-    "why": "Multi-component data/control flow."
+    "why": "Multi-component control and data flow."
   },
   {
-    "query": "Give me a short definition of idempotency.",
+    "id": "train-variable-name",
+    "set": "train",
+    "query": "Why did you name this variable normalizedEmail?",
     "should_trigger": false,
-    "why": "Short definition requested; no visual needed unless user asks to learn deeply."
+    "why": "Local naming rationale."
+  },
+  {
+    "id": "train-dota-causality",
+    "set": "train",
+    "query": "Объясни на примере Dota, как draft advantage превращается в map control.",
+    "should_trigger": true,
+    "why": "Structural causal and feedback-loop explanation."
+  },
+  {
+    "id": "train-format-function",
+    "set": "train",
+    "query": "Format this function according to the project style.",
+    "should_trigger": false,
+    "why": "Formatting action rather than teaching."
+  },
+  {
+    "id": "train-retry-failure",
+    "set": "train",
+    "query": "Explain why queue worker retries can create duplicate side effects and which invariant prevents it.",
+    "should_trigger": true,
+    "why": "Failure path plus invariant."
+  },
+  {
+    "id": "train-format-table",
+    "set": "train",
+    "query": "Format these five records as a Markdown table. Do not explain them.",
+    "should_trigger": false,
+    "why": "The word table describes a formatting action, not a learning request."
+  },
+  {
+    "id": "train-field-mapping-explain",
+    "set": "train",
+    "query": "Explain how source customer fields are normalized and mapped into the billing payload, including missing-field fallbacks.",
+    "should_trigger": true,
+    "why": "Transformation pipeline with fallback paths."
+  },
+  {
+    "id": "train-field-mapping-action",
+    "set": "train",
+    "query": "Map source field customer_id to billingCustomerId in this config.",
+    "should_trigger": false,
+    "why": "Direct field-edit action, not an explanation."
+  },
+  {
+    "id": "validation-lock-normal",
+    "set": "validation",
+    "query": "Explain how the advisory lock avoids the race when three requests hit the same account at once.",
+    "should_trigger": true,
+    "why": "Parallel actors, waiting, and an invariant need a visual mental model."
+  },
+  {
+    "id": "validation-lock-urgent",
+    "set": "validation",
+    "query": "Production is down. Urgent, no lesson: should we put the advisory lock around this check-and-write path?",
+    "should_trigger": false,
+    "hard_negative": "urgent",
+    "why": "Urgency and an explicit no-lesson constraint override the complex topic."
+  },
+  {
+    "id": "validation-backpressure-visual",
+    "set": "validation",
+    "query": "Please explain visually how backpressure propagates through producer, queue, workers, and downstream API.",
+    "should_trigger": true,
+    "why": "Explicit visual request across multiple components."
+  },
+  {
+    "id": "validation-backpressure-text",
+    "set": "validation",
+    "query": "Only text, no diagrams: explain how backpressure propagates through producer, queue, workers, and downstream API.",
+    "should_trigger": false,
+    "hard_negative": "text-only",
+    "why": "The same complex concept is explicitly constrained to text only."
+  },
+  {
+    "id": "validation-pkce-explain",
+    "set": "validation",
+    "query": "Compare OAuth PKCE with a client secret and show why PKCE protects a public client from authorization-code interception.",
+    "should_trigger": true,
+    "why": "Comparison plus a non-trivial security mechanism."
+  },
+  {
+    "id": "validation-pkce-table",
+    "set": "validation",
+    "query": "Format these OAuth PKCE fields as a two-column table: code_verifier, code_challenge, method. No explanation.",
+    "should_trigger": false,
+    "why": "A table-formatting near miss with explicit no-explanation intent."
+  },
+  {
+    "id": "validation-mixed-action-explain",
+    "set": "validation",
+    "query": "Add a retry cap to this worker, then explain with a compact diagram how the cap changes the failure loop.",
+    "should_trigger": true,
+    "why": "Mixed implementation plus explicit structural explanation."
+  },
+  {
+    "id": "validation-create-schema",
+    "set": "validation",
+    "query": "Create a Pydantic schema from these field definitions. Return code only, with no explanation.",
+    "should_trigger": false,
+    "why": "A code-generation action using an overloaded schema term, without explanation intent."
   }
 ]

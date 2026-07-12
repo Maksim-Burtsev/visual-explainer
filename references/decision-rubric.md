@@ -1,4 +1,4 @@
-# Visual Explainer decision rubric
+# Visual Teacher decision rubric
 
 The trigger is **not** “technical topic”. The trigger is “would a visual mental model make this explanation materially easier to understand or remember?”
 

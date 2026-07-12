@@ -1,15 +1,15 @@
 ---
-name: visual-explainer
+name: visual-teacher
 description: "Visual-first, note-ready teaching for non-trivial explanation or learning requests across any domain. Use when the user asks to explain, teach, compare, justify a decision, show how/why something works, create a конспект, схема, diagram, mental model, flow, timeline, map, table, or interactive/HTML study artifact; or when a clear answer needs visual structure because it has multiple parts/actors, sequence/order, parallelism, state changes, causality, formulas/probabilities, data/model/scoring logic, trade-offs, failure paths, or hidden invariants. Do not use for trivial one- or two-sentence answers, simple naming/formatting/local syntax, quick factual lookups, urgent incident answers, or when the user asks for only text/no diagrams. Prefer the smallest useful visual, and create HTML only when explicitly requested."
 ---
 
-# Visual Explainer
+# Visual Teacher
 
 ## Core behavior
 
 Explain complex ideas like a good teacher at a whiteboard: compact, visual, grounded, and easy to copy into paper notes.
 
-This skill is domain-agnostic. Do **not** decide by a fixed topic list. Decide by the shape of the explanation:
+This skill is domain-agnostic. Decide by the shape of the explanation, not a fixed topic list:
 
 - multiple parts, actors, inputs, states, phases, or options;
 - time, order, waiting, feedback loops, or causality;
@@ -31,25 +31,25 @@ Use the smallest visual that genuinely improves understanding. Do not decorate s
 
 Classify the request before choosing the format.
 
-| Level | Use when | Output |
+| Level | Use when | Output contract |
 |---|---|---|
 | 0 — Plain answer | Trivial/local; answer is naturally 1–2 sentences | No diagram. Short answer only. |
-| 1 — Compact visual | One non-trivial concept, mechanism, flow, or comparison | One diagram/table plus 3–5 bullets. |
-| 2 — Teaching note | Multiple actors/phases/options, invariants, failure modes, or code locations | Mental model, primary visual, walkthrough, caveats/trade-offs, paper notes. |
+| 1 — Compact visual | One non-trivial concept, mechanism, flow, or comparison | One-sentence mental model, one visual, and 2–4 explanatory callouts. |
+| 2 — Teaching note | Multiple actors/phases/options, invariants, failure modes, or code locations | Only the relevant teaching modules from the list below. |
 | 3 — Interactive artifact | User explicitly asks for HTML/interactive/browser/printable/reusable artifact | One self-contained HTML file or complete HTML content. |
 
 Escalate only when the visual earns its space. De-escalate when the user asks for speed, says “briefly”, or the answer is obvious without a diagram.
 
-## Default response shape
+## Level 2 modules
 
-For Level 1–2 explanations:
+Choose only modules that improve the explanation; do not emit empty or ceremonial sections.
 
-1. **Mental model** — one sentence that frames the idea.
-2. **Primary visual** — Mermaid, ASCII, or a compact table. Use one visual first.
-3. **Walkthrough** — 3–7 numbered steps tied to the visual.
-4. **Why it works** — name the invariant, causal link, or decision rule.
-5. **Trade-offs / caveats** — include only what matters.
-6. **Paper notes** — 2–4 compressed bullets suitable for handwritten notes.
+- **Mental model** — one sentence that frames the idea.
+- **Primary visual** — Mermaid, ASCII, a formula block, or a compact table. Lead with one visual.
+- **Walkthrough** — numbered steps only when the idea has a real order, timeline, or state progression. For comparisons, maps, formulas, and taxonomies, use short unnumbered callouts instead.
+- **Why it works** — name the invariant, causal link, or decision rule when one exists.
+- **Trade-offs / caveats** — include only material uncertainty, risks, or boundaries.
+- **Paper notes** — 2–4 compressed bullets when the user is learning or the answer is worth retaining.
 
 Keep prose short. Let the visual carry structure; explain only the non-obvious parts.
 
@@ -102,8 +102,9 @@ HTML requirements:
 
 - One self-contained file.
 - Inline CSS and JavaScript only; no CDNs, remote fonts, remote images, or build step.
-- Include a visual model, stepper/tabs/toggles where useful, and a printable “Paper notes” section.
-- Keep interactions explanatory: reveal steps, compare alternatives, toggle assumptions, or show success/failure paths.
+- Include a visual model and only useful interactions, comparisons, failure paths, or printable notes.
+- Set `model.lang`, localize `model.labels`, and choose `model.layout`: `"flow"` for ordered steps with arrows or `"grid"` for unordered concepts without arrows.
+- Remove unused sections and replace all sample content before delivering the artifact.
 - Include accessible labels and print-friendly styling.
 
 Use `assets/interactive-template.html` as a starting point when a browser artifact is requested.
@@ -130,13 +131,14 @@ Before finalizing:
 - Is the output short enough to scan and copy into notes?
 - Did you avoid slowing down urgent work?
 - Did you include the invariant/decision rule when relevant?
-- If HTML was requested, is it self-contained, accessible, and printable?
+- If HTML was requested, is it self-contained, localized, accessible, printable, and free of sample placeholders?
 
 ## Supporting references
 
-Load only when useful:
+Load references only under these conditions:
 
-- `references/decision-rubric.md` — more detailed trigger and false-positive rubric.
-- `references/visual-patterns.md` — reusable diagram/table patterns across domains.
-- `references/examples.md` — examples of good and bad activation.
-- `tests/trigger-evals.json` — realistic trigger/anti-trigger cases for tuning the description.
+- Read `references/decision-rubric.md` only when evaluating or tuning activation, or when an explicit invocation is genuinely borderline.
+- Read `references/visual-patterns.md` only after selecting a visual type and needing a concrete syntax/template.
+- Read `references/examples.md` only when evaluating output quality or when the response contract remains unclear after reading this file.
+
+The trigger corpus and baseline files are maintainer eval assets, not runtime references. Do not load them while answering ordinary user requests.

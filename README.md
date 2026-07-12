@@ -1,90 +1,108 @@
-# Visual Explainer
+# Visual Teacher
 
-Visual Explainer is an Agent Skill that turns non-trivial explanations into compact diagrams, tables, timelines, and paper-note-ready teaching summaries.
+English | [Русский](README.ru.md)
 
-It is designed for people who learn better from visual structure than from long prose.
+Visual Teacher is a visual-first Agent Skill for Codex and Claude Code. It turns non-trivial explanations into the smallest useful Mermaid diagram, table, timeline, or formula map—then compresses the result into paper-ready notes.
 
-## Design principle
+Unlike HTML-first visualizers, it teaches inside the conversation and creates a browser artifact only when you explicitly ask for one.
 
-This skill does **not** trigger from a fixed topic list. It triggers from the shape of the request:
+![Prompt to compact diagram to paper notes](assets/social-preview.png)
 
-- the user asks to explain, teach, compare, justify, visualize, or create notes;
-- the explanation has multiple parts, actors, stages, options, states, formulas, thresholds, data/model/scoring logic, failure paths, causality, or trade-offs;
-- a good teacher would naturally draw it on a whiteboard.
+## Quick install
 
-It should **not** trigger for simple naming, formatting, local syntax, quick factual lookups, urgent incident answers, or one-line explanations.
-
-## What it produces
-
-Depending on complexity, the agent should choose the smallest useful format:
-
-- a direct short answer;
-- a compact diagram or table;
-- a teaching-note format with mental model, visual, walkthrough, invariant/decision rule, caveats, and paper notes;
-- a self-contained interactive HTML artifact only when explicitly requested.
-
-## Example prompts
-
-Should trigger:
-
-```text
-Explain how this advisory lock avoids a race when several requests hit the same entity.
+```bash
+npx skills add Maksim-Burtsev/visual-teacher -g -a codex -s visual-teacher -y
 ```
 
-```text
-Explain how the scoring model converts match data into a confidence score.
-```
+Invoke it explicitly:
 
 ```text
-Teach me Bayes' theorem visually so I can write it into notes.
+$visual-teacher Explain why a p-value is not the probability that the null hypothesis is true.
 ```
+
+Codex can also activate the skill implicitly for non-trivial explanation and learning requests. See [INSTALL.md](INSTALL.md) for manual and Claude Code installation.
+
+## What makes it different
+
+- Chooses a visual by explanation shape, not by a fixed topic list.
+- Uses one compact visual before adding prose.
+- Avoids diagrams for trivial, urgent, one-line, or text-only requests.
+- Produces modular teaching notes instead of a rigid six-section template.
+- Creates self-contained, accessible, printable HTML only on explicit request.
+
+## Output levels
+
+| Level | Result |
+|---|---|
+| 0 | A direct one- or two-sentence answer. |
+| 1 | One-sentence mental model, one visual, 2–4 callouts. |
+| 2 | Only relevant teaching modules; numbered walkthrough only when order is real. |
+| 3 | A self-contained HTML artifact when explicitly requested. |
+
+## Example
+
+Prompt:
 
 ```text
-Make an interactive HTML explanation of this onboarding funnel.
+$visual-teacher Explain how OAuth PKCE makes an intercepted authorization code useless.
 ```
 
-Should not trigger visual-heavy mode:
+Typical shape:
 
 ```text
-Why did you name this variable normalizedEmail?
+verifier ──SHA-256──▶ challenge ──authorize──▶ code
+    │                                         │
+    └──────────── code + verifier ───────────▶ token
+                          mismatch → reject
 ```
 
-```text
-Production is broken. Very quickly: rollback or hotfix?
-```
+Paper notes:
 
-```text
-Only text, no diagrams: what does npm ci do?
-```
+- The browser carries the challenge, not the secret verifier.
+- A stolen code cannot be redeemed without the verifier.
+- PKCE binds one authorization request to one client instance.
 
-## Contents
-
-```text
-visual-explainer/
-├── SKILL.md
-├── references/
-│   ├── decision-rubric.md
-│   ├── visual-patterns.md
-│   └── examples.md
-├── assets/
-│   └── interactive-template.html
-├── tests/
-│   └── trigger-evals.json
-├── agents/
-│   └── openai.yaml
-├── integrations/
-│   └── claude-output-styles/visual-teacher.md
-├── INSTALL.md
-├── README.md
-├── README.ru.md
-├── CHANGELOG.md
-└── LICENSE
-```
-
-## Compatibility
+## Compatibility and dependencies
 
 - Codex / OpenAI Agent Skills
 - Claude Code skills
-- Other Agent Skills-compatible tools that read `SKILL.md`
+- Other Agent Skills-compatible hosts that read `SKILL.md`
 
-The skill has no runtime dependencies, does not require network access, and includes no executable scripts.
+The skill has no runtime dependencies and needs no network access. Claude Code and `jq` are only required for the optional maintainer eval harness.
+
+## Repository map
+
+```text
+visual-teacher/
+├── SKILL.md
+├── agents/openai.yaml
+├── assets/interactive-template.html
+├── references/
+├── tests/trigger-evals.json
+├── evals/
+├── scripts/run-trigger-evals.sh
+└── integrations/claude-output-styles/visual-teacher.md
+```
+
+## Migrating from v1
+
+Version 2.0.0 renames the skill ID from `visual-explainer` to `visual-teacher`.
+
+1. Install the new skill with the command above.
+2. Replace explicit `$visual-explainer` invocations with `$visual-teacher`.
+3. Remove the old `visual-explainer` skill directory after verifying the new installation.
+
+The repository also moved from `Maksim-Burtsev/visual-explainer` to `Maksim-Burtsev/visual-teacher`. Check and remove any legacy copy under `$HOME/.codex/skills`, `$HOME/.agents/skills`, `$HOME/.claude/skills`, `.agents/skills`, or `.claude/skills`; keeping both IDs can cause both skills to activate.
+
+The trigger intent remains the same; v2 clarifies the output contract, makes the HTML template language/layout-aware, and adds reproducible evals.
+
+## Maintainer validation
+
+```bash
+scripts/run-trigger-evals.sh --set train --runs 1 \
+  --output-dir .eval-results/baseline-v2/train
+scripts/run-trigger-evals.sh --set validation --runs 3 \
+  --output-dir .eval-results/baseline-v2/validation
+```
+
+Raw model results go to gitignored `.eval-results/`; `evals/baseline-v2.json` stores only aggregate metrics and environment metadata, or an explicit release waiver. The v2.0.0 record is waived and claims no Claude Code metrics.

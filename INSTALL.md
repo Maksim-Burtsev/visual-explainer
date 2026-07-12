@@ -1,40 +1,31 @@
 # Installation
 
-## Codex
-
-User-wide installation:
+## Recommended: Codex user-wide
 
 ```bash
-CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-mkdir -p "$CODEX_HOME/skills"
-unzip -q visual-explainer.zip -d "$CODEX_HOME/skills"
+npx skills add Maksim-Burtsev/visual-teacher -g -a codex -s visual-teacher -y
 ```
+
+This installer command requires Node.js/npm (`npx`); the installed skill itself has no runtime dependencies.
 
 Expected path:
 
 ```text
-$CODEX_HOME/skills/visual-explainer/SKILL.md
+$HOME/.agents/skills/visual-teacher/SKILL.md
 ```
 
-Default path when `CODEX_HOME` is not set:
-
-```text
-~/.codex/skills/visual-explainer/SKILL.md
-```
-
-## Other Agent Skills-compatible hosts
-
-Repository-level installation, only for hosts that document `.agents/skills`:
+## Manual Codex installation
 
 ```bash
-mkdir -p .agents/skills
-unzip -q visual-explainer.zip -d .agents/skills
+mkdir -p "$HOME/.agents/skills"
+git clone --depth 1 https://github.com/Maksim-Burtsev/visual-teacher.git \
+  "$HOME/.agents/skills/visual-teacher"
 ```
 
-Expected path:
+Update later with:
 
-```text
-.agents/skills/visual-explainer/SKILL.md
+```bash
+git -C "$HOME/.agents/skills/visual-teacher" pull --ff-only
 ```
 
 ## Claude Code
@@ -42,52 +33,63 @@ Expected path:
 User-wide installation:
 
 ```bash
-mkdir -p ~/.claude/skills
-unzip -q visual-explainer.zip -d ~/.claude/skills
-```
-
-Expected path:
-
-```text
-~/.claude/skills/visual-explainer/SKILL.md
+npx skills add Maksim-Burtsev/visual-teacher -g -a claude-code -s visual-teacher -y
 ```
 
 Project-level installation:
 
 ```bash
-mkdir -p .claude/skills
-unzip -q visual-explainer.zip -d .claude/skills
-```
-
-Expected path:
-
-```text
-.claude/skills/visual-explainer/SKILL.md
+npx skills add Maksim-Burtsev/visual-teacher -a claude-code -s visual-teacher -y
 ```
 
 ## Optional Claude Code output style
 
-The skill is the recommended default because it loads only when relevant. If you want the visual-teacher style to affect every Claude Code response, copy the optional output style:
+The skill is the recommended default because it loads only when relevant. To apply the visual-teacher style to every Claude Code response:
 
 ```bash
-mkdir -p ~/.claude/output-styles
-cp ~/.claude/skills/visual-explainer/integrations/claude-output-styles/visual-teacher.md ~/.claude/output-styles/visual-teacher.md
+mkdir -p "$HOME/.claude/output-styles"
+cp "$HOME/.claude/skills/visual-teacher/integrations/claude-output-styles/visual-teacher.md" \
+  "$HOME/.claude/output-styles/visual-teacher.md"
 ```
 
 Then select it in Claude Code with `/config` → Output style.
 
+## Dependencies
+
+Runtime dependencies: none. The skill is Markdown plus a self-contained HTML template; it does not require network access.
+
+Maintainer trigger evals additionally require:
+
+- Claude Code CLI, used as the activation-observation adapter;
+- `jq`, used to parse JSONL/JSON results.
+
+The current Codex JSONL surface does not expose a stable public implicit-activation event, so the maintainer harness does not claim to measure Codex activation.
+
+## Migrating from v1
+
+The repository moved from `Maksim-Burtsev/visual-explainer` to `Maksim-Burtsev/visual-teacher`, and the invocation changed from `$visual-explainer` to `$visual-teacher`.
+
+After verifying the new installation, remove any legacy `visual-explainer` directory that exists under:
+
+- `$HOME/.codex/skills`
+- `$HOME/.agents/skills`
+- `$HOME/.claude/skills`
+- project-local `.agents/skills` or `.claude/skills`
+
+Keeping both skill IDs installed can make both available for implicit activation.
+
 ## Verify
 
-Ask a should-trigger query:
+Explicit smoke:
 
 ```text
-Explain how this scoring model turns raw data into a confidence score. Make it easy to copy into notes.
+$visual-teacher Explain how this scoring model turns raw data into a confidence score. Make it easy to copy into notes.
 ```
 
-Ask a should-not-trigger query:
+Boundary smoke:
 
 ```text
-Why did you name this variable normalizedEmail?
+Only text, no diagrams: explain how backpressure propagates through this queue.
 ```
 
-The first should produce a compact visual explanation. The second should stay a short text answer.
+The first should produce a compact visual explanation. The second should remain text-only.
