@@ -74,14 +74,16 @@ The skill has no runtime dependencies and needs no network access. Claude Code a
 
 ```text
 visual-teacher/
-├── SKILL.md
-├── agents/openai.yaml
-├── assets/interactive-template.html
-├── references/
+├── skills/visual-teacher/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   ├── assets/interactive-template.html
+│   ├── references/
+│   └── integrations/claude-output-styles/visual-teacher.md
+├── assets/social-preview.png
 ├── tests/trigger-evals.json
 ├── evals/
-├── scripts/run-trigger-evals.sh
-└── integrations/claude-output-styles/visual-teacher.md
+└── scripts/run-trigger-evals.sh
 ```
 
 ## Migrating from v1
@@ -95,6 +97,8 @@ Version 2.0.0 renames the skill ID from `visual-explainer` to `visual-teacher`.
 The repository also moved from `Maksim-Burtsev/visual-explainer` to `Maksim-Burtsev/visual-teacher`. Check and remove any legacy copy under `$HOME/.codex/skills`, `$HOME/.agents/skills`, `$HOME/.claude/skills`, `.agents/skills`, or `.claude/skills`; keeping both IDs can cause both skills to activate.
 
 The trigger intent remains the same; v2 clarifies the output contract, makes the HTML template language/layout-aware, and adds reproducible evals.
+
+If you installed v2.0.0 with `npx skills`, reinstall v2.0.1 or newer. The root-level v2.0.0 package could be reduced to `SKILL.md` by the installer and omit its supporting files.
 
 ## Maintainer validation
 

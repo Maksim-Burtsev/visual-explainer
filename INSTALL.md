@@ -14,18 +14,22 @@ Expected path:
 $HOME/.agents/skills/visual-teacher/SKILL.md
 ```
 
+The installed directory also contains `agents/`, `assets/`, `integrations/`, and `references/`.
+
 ## Manual Codex installation
 
 ```bash
-mkdir -p "$HOME/.agents/skills"
+mkdir -p "$HOME/.agents/skill-sources" "$HOME/.agents/skills"
 git clone --depth 1 https://github.com/Maksim-Burtsev/visual-teacher.git \
+  "$HOME/.agents/skill-sources/visual-teacher"
+ln -s "$HOME/.agents/skill-sources/visual-teacher/skills/visual-teacher" \
   "$HOME/.agents/skills/visual-teacher"
 ```
 
 Update later with:
 
 ```bash
-git -C "$HOME/.agents/skills/visual-teacher" pull --ff-only
+git -C "$HOME/.agents/skill-sources/visual-teacher" pull --ff-only
 ```
 
 ## Claude Code

@@ -8,7 +8,7 @@ CORPUS="$REPO_ROOT/tests/trigger-evals.json"
 
 EVAL_SET="all"
 RUNS=1
-SKILL_DIR="$REPO_ROOT"
+SKILL_DIR="$REPO_ROOT/skills/visual-teacher"
 OUTPUT_DIR="$REPO_ROOT/.eval-results/trigger-$(date -u +%Y%m%dT%H%M%SZ)"
 MODEL="${CLAUDE_EVAL_MODEL:-sonnet}"
 MAX_BUDGET_USD="${CLAUDE_EVAL_MAX_BUDGET_USD:-0.20}"
@@ -20,7 +20,7 @@ usage() {
     "Options:" \
     "  --set train|validation|all  Cases to run (default: all)" \
     "  --runs N                   Repetitions per case (default: 1)" \
-    "  --skill-dir PATH           Skill directory (default: repository root)" \
+    "  --skill-dir PATH           Skill directory (default: skills/visual-teacher)" \
     "  --output-dir PATH          Raw/result directory (default: .eval-results/<timestamp>)" \
     "  -h, --help                 Show this help" \
     "" \
