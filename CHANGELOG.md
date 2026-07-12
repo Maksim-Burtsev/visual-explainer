@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- Moved the distributable skill into `skills/visual-teacher/` so `npx skills add` installs the full runtime package, including metadata, references, the HTML template, and the optional Claude Code output style.
+- Kept the public install command and skill ID unchanged; no runtime behavior changed from 2.0.0.
+
 ## 2.0.0
 
 - **Breaking:** renamed the skill ID from `visual-explainer` to `visual-teacher`; explicit invocations now use `$visual-teacher`.

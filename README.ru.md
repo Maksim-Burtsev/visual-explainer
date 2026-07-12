@@ -70,6 +70,22 @@ verifier ──SHA-256──▶ challenge ──authorize──▶ code
 
 Runtime-зависимостей и сетевого доступа нет. Claude Code и `jq` нужны только maintainers для запуска eval harness.
 
+## Структура репозитория
+
+```text
+visual-teacher/
+├── skills/visual-teacher/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   ├── assets/interactive-template.html
+│   ├── references/
+│   └── integrations/claude-output-styles/visual-teacher.md
+├── assets/social-preview.png
+├── tests/trigger-evals.json
+├── evals/
+└── scripts/run-trigger-evals.sh
+```
+
 ## Миграция с v1
 
 Версия 2.0.0 переименовывает skill ID: `visual-explainer` → `visual-teacher`.
@@ -81,6 +97,8 @@ Runtime-зависимостей и сетевого доступа нет. Clau
 Репозиторий также переехал: `Maksim-Burtsev/visual-explainer` → `Maksim-Burtsev/visual-teacher`. Проверьте и удалите legacy-копии в `$HOME/.codex/skills`, `$HOME/.agents/skills`, `$HOME/.claude/skills`, `.agents/skills` и `.claude/skills`: если оставить оба ID, оба skill могут активироваться.
 
 Смысл trigger-description не изменился. В v2 уточнён output-контракт, HTML-шаблон получил язык/layout, а evals стали воспроизводимыми.
+
+Если вы устанавливали v2.0.0 через `npx skills`, переустановите v2.0.1 или новее. Root-level пакет v2.0.0 installer мог сократить до одного `SKILL.md`, без supporting files.
 
 ## Проверка для maintainers
 
