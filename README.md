@@ -37,28 +37,42 @@ Codex can also activate the skill implicitly for non-trivial explanation and lea
 | 2 | Only relevant teaching modules; numbered walkthrough only when order is real. |
 | 3 | A self-contained HTML artifact when explicitly requested. |
 
-## Example
+## Same prompt, different answer
 
 Prompt:
 
 ```text
-$visual-teacher Explain how OAuth PKCE makes an intercepted authorization code useless.
+Explain how OAuth PKCE makes an intercepted authorization code useless.
 ```
 
-Typical shape:
+### Without Visual Teacher
 
-```text
-verifier ──SHA-256──▶ challenge ──authorize──▶ code
-    │                                         │
-    └──────────── code + verifier ───────────▶ token
-                          mismatch → reject
+PKCE binds the authorization code to a secret created by the client. Before authorization, the client generates a high-entropy `code_verifier` and sends only its SHA-256-derived `code_challenge` to the authorization server, which associates that challenge with the authorization code. When exchanging the code for tokens, the client must provide the original verifier. An attacker who intercepts only the code cannot redeem it because they lack the verifier and cannot feasibly derive it from the challenge.
+
+### With Visual Teacher
+
+**Mental model:** PKCE turns the authorization code into a locked claim ticket; redeeming it also requires a one-time `code_verifier` held only by the client.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Auth as Authorization Server
+    participant Attacker
+
+    Client->>Client: Generate verifier and S256 challenge
+    Client->>Auth: Authorize + challenge
+    Auth-->>Client: Redirect with authorization code
+    Attacker->>Auth: Stolen code, no verifier
+    Auth-->>Attacker: Reject
+    Client->>Auth: Code + verifier
+    Auth->>Auth: S256(verifier) == stored challenge
+    Auth-->>Client: Access tokens
 ```
 
-Paper notes:
-
-- The browser carries the challenge, not the secret verifier.
-- A stolen code cannot be redeemed without the verifier.
-- PKCE binds one authorization request to one client instance.
+- The server binds the code to the client's `code_challenge`.
+- Intercepting the code does not reveal the original verifier.
+- `S256` is the Base64URL-encoded SHA-256 challenge method.
+- PKCE does not help if the attacker steals both the code and verifier.
 
 ## Compatibility and dependencies
 
