@@ -27,6 +27,7 @@ Codex can also activate the skill implicitly for non-trivial explanation and lea
 - Avoids diagrams for trivial, urgent, one-line, or text-only requests.
 - Produces modular teaching notes instead of a rigid six-section template.
 - Creates self-contained, accessible, printable HTML only on explicit request.
+- Held-out validation: 7/8 cases, 0 false triggers on urgent and text-only hard negatives (24 runs, Claude Code + Sonnet).
 
 ## Output levels
 
@@ -115,10 +116,10 @@ If you installed v2.0.0 with `npx skills`, reinstall v2.0.1 or newer. The root-l
 ## Maintainer validation
 
 ```bash
-scripts/run-trigger-evals.sh --set train --runs 1 \
-  --output-dir .eval-results/baseline-v2/train
+scripts/run-trigger-evals.sh --set train --runs 3 \
+  --output-dir .eval-results/baseline-v2.1/train
 scripts/run-trigger-evals.sh --set validation --runs 3 \
-  --output-dir .eval-results/baseline-v2/validation
+  --output-dir .eval-results/baseline-v2.1/validation
 ```
 
-Raw model results go to gitignored `.eval-results/`; `evals/baseline-v2.json` stores only aggregate metrics and environment metadata, or an explicit release waiver. The v2.0.0 record is waived and claims no Claude Code metrics.
+The 2.1.0 baseline is recorded in `evals/baseline-v2.json`, and the held-out validation gate passed: 7 of 8 cases, accuracy 0.875, positive trigger rate 0.75, and a 0 false-trigger rate on the negative, urgent, and text-only cases over 24 runs on Claude Code 2.1.235 with Sonnet. One known miss remains on the `train-field-mapping-explain` case. Raw model results go to gitignored `.eval-results/`; the baseline record stores only aggregate metrics and environment metadata.

@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## 2.1.0
 
 - Fixed the trigger eval harness silently measuring a single case: `claude -p` inherited the case loop's stdin and drained the case list, so every run stopped after the first case and still exited successfully. Runs now redirect child stdin from `/dev/null` and abort when fewer cases are recorded than selected.
 - Raised the default per-run eval budget cap from `$0.20` to `$0.50`; a single Sonnet case now costs more than the old cap and aborted the harness.
 - Added a GitHub Actions check that validates the JSON assets, the shell scripts, and every Mermaid block in the repository's Markdown via `scripts/check-mermaid.sh`.
-- Recorded a train-set trigger diagnostic in `evals/baseline-v2.json`: no false triggers on negative cases, but most positive cases are answered directly without invoking the skill. The release waiver still stands; the validation set was not run.
+- Switched the eval harness from `--permission-mode plan` to `--permission-mode dontAsk` with an explicit `--disallowedTools` list: under plan mode the host wrote a plan file and then burned its budget searching for `ExitPlanMode` instead of invoking the skill, so the runs measured plan-mode behavior rather than trigger behavior.
+- Reworked the skill description to activate explicitly on how/why explanation requests, on questions about the user's own codebase, services, config, or data pipeline, and on Russian-language phrasings. The prohibition clause is unchanged, and no negative case regressed.
+- Recorded the 2.1.0 baseline in `evals/baseline-v2.json` and lifted the release waiver: the held-out validation gate passed with accuracy 0.875, a positive trigger rate of 0.75, and a 0 false-trigger rate on the negative, urgent, and text-only cases. One known miss remains on the `train-field-mapping-explain` case.
 
 ## 2.0.1
 
