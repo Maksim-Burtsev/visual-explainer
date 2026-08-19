@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fixed the trigger eval harness silently measuring a single case: `claude -p` inherited the case loop's stdin and drained the case list, so every run stopped after the first case and still exited successfully. Runs now redirect child stdin from `/dev/null` and abort when fewer cases are recorded than selected.
+- Raised the default per-run eval budget cap from `$0.20` to `$0.50`; a single Sonnet case now costs more than the old cap and aborted the harness.
+- Added a GitHub Actions check that validates the JSON assets, the shell scripts, and every Mermaid block in the repository's Markdown via `scripts/check-mermaid.sh`.
+- Recorded a train-set trigger diagnostic in `evals/baseline-v2.json`: no false triggers on negative cases, but most positive cases are answered directly without invoking the skill. The release waiver still stands; the validation set was not run.
+
 ## 2.0.1
 
 - Moved the distributable skill into `skills/visual-teacher/` so `npx skills add` installs the full runtime package, including metadata, references, the HTML template, and the optional Claude Code output style.

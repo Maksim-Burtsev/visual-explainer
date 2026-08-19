@@ -11,7 +11,7 @@ RUNS=1
 SKILL_DIR="$REPO_ROOT/skills/visual-teacher"
 OUTPUT_DIR="$REPO_ROOT/.eval-results/trigger-$(date -u +%Y%m%dT%H%M%SZ)"
 MODEL="${CLAUDE_EVAL_MODEL:-sonnet}"
-MAX_BUDGET_USD="${CLAUDE_EVAL_MAX_BUDGET_USD:-0.20}"
+MAX_BUDGET_USD="${CLAUDE_EVAL_MAX_BUDGET_USD:-0.50}"
 
 usage() {
   printf '%s\n' \
@@ -26,7 +26,7 @@ usage() {
     "" \
     "Environment:" \
     "  CLAUDE_EVAL_MODEL          Claude model alias/id (default: sonnet)" \
-    "  CLAUDE_EVAL_MAX_BUDGET_USD Per-run safety cap (default: 0.20)"
+    "  CLAUDE_EVAL_MAX_BUDGET_USD Per-run safety cap (default: 0.50)"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -133,7 +133,8 @@ while IFS= read -r case_json; do
         --permission-mode plan \
         --setting-sources project \
         --model "$MODEL" \
-        --max-budget-usd "$MAX_BUDGET_USD"
+        --max-budget-usd "$MAX_BUDGET_USD" \
+        < /dev/null
     ) > "$stream_file"; then
       failure="$(jq -r 'select(.type == "result") | .result // "Claude Code run failed"' "$stream_file" | tail -1)"
       printf 'Claude Code failed for %s run %s: %s\n' "$case_id" "$run_number" "$failure" >&2
@@ -185,6 +186,12 @@ while IFS= read -r case_json; do
       }' >> "$RUNS_FILE"
   done
 done < <(jq -c ".[] | $case_filter" "$CORPUS")
+
+recorded_cases="$(jq -s 'map(.case_id) | unique | length' "$RUNS_FILE")"
+if [[ "$recorded_cases" -ne "$case_count" ]]; then
+  printf 'Incomplete run: expected %s cases, recorded %s.\n' "$case_count" "$recorded_cases" >&2
+  exit 1
+fi
 
 jq -s --arg set "$EVAL_SET" '
   def rate($numerator; $denominator):

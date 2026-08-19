@@ -40,5 +40,42 @@
     "runs": 4,
     "cases": ["p-value", "oauth-pkce"],
     "metrics": null
+  },
+  "diagnostic": {
+    "note": "Train-set probe only. The validation set was not run, so no release gate is claimed and the waiver above still stands.",
+    "generated_at": "2026-08-19T19:49:50Z",
+    "environment": {
+      "host": "claude-code",
+      "host_version": "2.1.235",
+      "model": "claude-sonnet-5",
+      "adapter": "skill-tool-observation"
+    },
+    "probes": [
+      {
+        "description_variant": "shipped 2.0.1 description",
+        "set": "train",
+        "runs": 12,
+        "cases": 12,
+        "metrics": {
+          "accuracy": 0.6666666666666666,
+          "positive_trigger_rate": 0.3333333333333333,
+          "negative_trigger_rate": 0,
+          "cases_passing": 8
+        }
+      },
+      {
+        "description_variant": "more imperative rewrite, reverted",
+        "set": "train",
+        "runs": 12,
+        "cases": 12,
+        "metrics": {
+          "accuracy": 0.5833333333333334,
+          "positive_trigger_rate": 0.16666666666666666,
+          "negative_trigger_rate": 0,
+          "cases_passing": 7
+        }
+      }
+    ],
+    "finding": "Negative cases are clean (no false triggers in either probe), but positive cases mostly do not invoke the skill. In the failing runs the host never mentions the skill while reasoning and answers directly, so the miss is not a vocabulary gap in the description; rewriting the description to be more imperative did not help. At one run per case the difference between the two probes is a single case and is not significant."
   }
 }
