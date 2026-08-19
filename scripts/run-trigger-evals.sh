@@ -130,7 +130,8 @@ while IFS= read -r case_json; do
         --output-format stream-json \
         --verbose \
         --no-session-persistence \
-        --permission-mode plan \
+        --permission-mode dontAsk \
+        --disallowedTools "Write Edit NotebookEdit Bash Task" \
         --setting-sources project \
         --model "$MODEL" \
         --max-budget-usd "$MAX_BUDGET_USD" \
